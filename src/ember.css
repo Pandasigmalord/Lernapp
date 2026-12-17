@@ -1,0 +1,22 @@
+.ember-sprite {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  background-size: 3600% 1000%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  animation: ember-loop 3.6s steps(36, end) infinite;
+}
+@keyframes ember-loop {
+  to {
+    background-position-x: 102.857142857%;
+  }
+}
+.ember-sprite.ember-still {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ember-sprite {
+    animation: none;
+  }
+}

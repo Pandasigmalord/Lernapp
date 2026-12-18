@@ -689,7 +689,7 @@ button.listrow {
   align-items: center;
   margin-bottom: 8px;
 }
-.dragpool span {
+.dragpool > span {
   cursor: grab;
   color: #d4beff;
   border: 1px dashed #8469b8;
@@ -698,12 +698,12 @@ button.listrow {
   border-radius: 10px;
   font-size: 15px;
 }
-.dragpool span:nth-child(3n) {
+.dragpool > span:nth-child(3n) {
   color: #9edff8;
   background: #20313e;
   border-color: #5284ac;
 }
-.dragpool span:nth-child(3n + 1) {
+.dragpool > span:nth-child(3n + 1) {
   color: #fdcf91;
   background: #382d26;
   border-color: #b48645;
@@ -757,4 +757,43 @@ button.listrow {
   .emotions {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
+}
+
+.reference summary,
+.scoring summary {
+  color: var(--purple);
+  padding-block: 11px;
+  min-height: 44px;
+}
+.reference[open] > .stack {
+  margin-block: 8px;
+}
+.reference .panel,
+.ex .context {
+  border-inline-start: 3px solid var(--purple);
+  border-radius: 0;
+  padding: 4px 0 4px 14px;
+}
+.ex .transfer {
+  color: var(--purple);
+  font-weight: 600;
+}
+.grade-label {
+  color: var(--purple);
+  font-size: clamp(1.2rem, 4vw, 1.65rem);
+  font-weight: 650;
+}
+.chapter-points {
+  display: grid;
+  gap: 8px;
+}
+.chapter-points .row {
+  gap: 4px 15px;
+}
+.chapter-points strong {
+  font-variant-numeric: tabular-nums;
+}
+.scoring p {
+  margin-block: 8px;
+  line-height: 1.55;
 }

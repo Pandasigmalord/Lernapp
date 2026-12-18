@@ -322,6 +322,10 @@ function Exercise(props: Props) {
   }
   return (
     <section className="ex" aria-labelledby={prefix}>
+      {q.transfer && (
+        <small className="transfer">Transfer · Wissen anwenden</small>
+      )}
+      {q.context && <p className="context">{rich(q.context)}</p>}
       <h3 id={prefix}>{rich(q.prompt)}</h3>
       {graph && (
         <Diagram
@@ -374,7 +378,7 @@ function Exercise(props: Props) {
                       e.dataTransfer.effectAllowed = "copy";
                     }}
                   >
-                    {item}
+                    {rich(item)}
                   </span>
                 ))}
               </div>
@@ -439,7 +443,11 @@ function Exercise(props: Props) {
                       disabled={locked}
                     >
                       <span id={id + "-value"}>
-                        {current || (locked ? "Unbeantwortet" : "Auswählen")}
+                        {current
+                          ? rich(current)
+                          : locked
+                            ? "Unbeantwortet"
+                            : "Auswählen"}
                       </span>
                       {!locked && <ChevronDown aria-hidden size={18} />}
                     </button>
@@ -456,7 +464,7 @@ function Exercise(props: Props) {
                             aria-pressed={current === item}
                             onClick={() => setEntry(i, item)}
                           >
-                            {item}
+                            {rich(item)}
                           </button>
                         ))}
                       </div>

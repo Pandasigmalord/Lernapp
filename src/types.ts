@@ -15,12 +15,17 @@ export type Q = {
     | "symbol"
     | "connect";
   prompt: string;
+  context?: string;
+  tip?: string;
+  transfer?: boolean;
   options?: string[];
   rows?: string[];
   answer: string[];
   why: string;
   level?: 1 | 2 | 3;
   graph?: Graph;
+  /** Shared worksheet with all subtask solutions hidden until submission. */
+  examGraph?: Graph;
   solutionGraph?: Graph;
   source: string;
 };

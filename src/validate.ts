@@ -65,8 +65,24 @@ export function validEntry(k: string, v: any): boolean {
       (v.minutes === undefined || (num(v.minutes) && v.minutes <= 240)) &&
       obj(v.answers) &&
       Object.values(v.answers).every(arr) &&
+      (v.review === undefined ||
+        (v.mode === "Klausur" &&
+          obj(v.review) &&
+          Object.values(v.review).every(arr))) &&
       (k === "session" ||
         (num(v.t) &&
+          (v.points === undefined ||
+            (Array.isArray(v.points) &&
+              v.points.length === v.ids.length &&
+              v.points.every(
+                (p: any) =>
+                  obj(p) &&
+                  num(p.max) &&
+                  p.max > 0 &&
+                  p.max <= 10000 &&
+                  num(p.earned) &&
+                  p.earned <= p.max,
+              ))) &&
           num(v.score) &&
           v.score <= v.ids.length &&
           Array.isArray(v.correct) &&

@@ -60,32 +60,36 @@ const decision = draw(
 const service = draw(
   "epk",
   [
-    ["u", "process", "Anfrage aufnehmen", 0, 1],
-    ["s", "event", "Anwenderfrage liegt vor", 1, 1],
-    ["t", "function", "Anwenderfrage einordnen", 2, 1],
-    ["i", "info", "Issue-Tracking-System", 2, 0],
-    ["o", "org", "First Level Support", 2, 2],
-    ["g", "xor", "", 3, 1],
-    ["h", "event", "Hilfe ist nötig", 4, 0],
-    ["w", "event", "Änderung ist gewünscht", 4, 1],
-    ["p", "event", "Passwort ist angefragt", 4, 3],
-    ["r", "function", "Frage recherchieren", 5, 0],
-    ["v", "function", "Wunsch weiterleiten", 5, 1],
-    ["z", "function", "Passwort zurücksetzen", 5, 3],
-    ["j", "event", "Recherche ist erfolgt", 6, 0],
-    ["q", "event", "Wunsch ist weitergeleitet", 6, 1],
-    ["n", "event", "Passwort ist zurückgesetzt", 6, 3],
-    ["k", "function", "Hilfestellung geben", 7, 0],
-    ["l", "and", "", 7, 1],
-    ["x", "function", "Anwender informieren", 7, 3],
-    ["aa", "event", "Hilfe ist erfolgt", 9, 0],
-    ["ab", "process", "Änderung bearbeiten", 8, 2],
-    ["ac", "event", "Anwender ist informiert", 9, 3],
-    ["gg", "xor", "", 10, 1],
-    ["dd", "function", "Anfrage dokumentieren", 11, 1],
-    ["ee", "event", "Anfrage ist dokumentiert", 12, 1],
+    ["u", "process", "Anfrage aufnehmen", 0, 2],
+    ["s", "event", "Anwenderfrage liegt vor", 1, 2],
+    ["t", "function", "Anwenderfrage einordnen", 2, 2],
+    ["i", "info", "Issue-Tracking-System", 2, 1],
+    ["o", "org", "First Level Support", 2, 3],
+    ["g", "xor", "", 3, 2],
+    ["h", "event", "Hilfe ist nötig", 4, 1],
+    ["w", "event", "Änderung ist gewünscht", 4, 2],
+    ["p", "event", "Passwort ist angefragt", 4, 4],
+    ["r", "function", "Frage recherchieren", 5, 1],
+    ["v", "function", "Wunsch weiterleiten", 5, 2],
+    ["z", "function", "Passwort zurücksetzen", 5, 4],
+    ["j", "event", "Recherche ist erfolgt", 6, 1],
+    ["q", "event", "Wunsch ist weitergeleitet", 6, 2],
+    ["n", "event", "Passwort ist zurückgesetzt", 6, 4],
+    ["k", "function", "Hilfestellung geben", 7, 1],
+    ["l", "and", "", 7, 2],
+    ["x", "function", "Anwender informieren", 7, 4],
+    ["aa", "event", "Hilfe ist erfolgt", 9, 1],
+    ["ab", "process", "Änderung bearbeiten", 8, 3],
+    ["ac", "event", "Anwender ist informiert", 9, 4],
+    ["gg", "xor", "", 10, 2],
+    ["dd", "function", "Anfrage dokumentieren", 11, 2],
+    ["ee", "event", "Anfrage ist dokumentiert", 12, 2],
+    ["kb", "info", "Knowledge Base", 5, 0],
+    ["hand", "info", "Handbuch", 7, 0],
   ],
   "u s t g h r j k aa gg dd ee",
+  "kb r",
+  "hand k",
   "i t",
   "o t",
   "g w v q l gg",
@@ -94,10 +98,10 @@ const service = draw(
 );
 
 // 4.2. Die Fachlogik wird wie im Arbeitsblatt mit zwei Prüfungspfaden gezeigt.
-function order(part: "test" | "result" | "send" | "solution") {
-  const t = part === "test",
-    r = part === "result",
-    s = part === "send";
+function order(part: "exam" | "test" | "result" | "send" | "solution") {
+  const t = part === "exam" || part === "test",
+    r = part === "exam" || part === "result",
+    s = part === "exam" || part === "send";
   return draw(
     "epk",
     [
@@ -218,7 +222,7 @@ const correction =
 
 export const c4: Chapter = {
   id: "c4",
-  title: "Ereignisgesteuerte Prozessketten",
+  title: "Ereignisgesteuerte Prozessketten (ePK)",
   lessons: [
     {
       id: "epk-shapes",
@@ -231,7 +235,7 @@ export const c4: Chapter = {
         },
         {
           title: "Was ist passiert? Was ist zu tun?",
-          body: "Das Sechseck steht für ein Ereignis. Ein Zustand ist eingetreten und löst etwas aus oder ist das Ergebnis einer Handlung. „Rechnung ist bezahlt“ ist ein Ereignis. Das abgerundete Rechteck steht für eine Funktion. Sie braucht Zeit und Ressourcen. Formuliere sie mit einem Verb, etwa „Mahnung schreiben“. Ein Prozesswegweiser aus Rechteck und Ereignis verweist auf einen anderen Prozess.",
+          body: "Das Sechseck steht für ein Ereignis. Ein Zustand ist eingetreten und löst etwas aus oder ist das Ergebnis einer Handlung. „Rechnung ist bezahlt“ ist ein Ereignis. Das abgerundete Rechteck steht für eine Funktion. Sie braucht Zeit und Ressourcen. Benenne die Tätigkeit mit Objekt und Verb im Infinitiv, etwa „Mahnung schreiben“. Der Satz „Mahnung ist geschrieben“ beschreibt dagegen einen Zustand. Ein Prozesswegweiser aus Rechteck und Ereignis verweist auf einen anderen Prozess.",
           graph: decision,
         },
         {
@@ -270,7 +274,7 @@ export const c4: Chapter = {
           "epk-symbol",
           e,
           "symbol",
-          "Für welchen Baustein steht das Sechseck oben?",
+          "Wofür steht das Sechseck „Rechnung ist eingegangen“?",
           ["Ereignis"],
           "Es hält fest, dass die Rechnung eingegangen ist. Erst das Prüfen ist eine Tätigkeit.",
           {
@@ -344,7 +348,7 @@ export const c4: Chapter = {
         },
         {
           title: "Vier Leserichtungen aus der Übersicht auf S. 9",
-          body: "Eine Funktion kann über AND, OR oder XOR mehrere mögliche Ergebnisereignisse haben. Umgekehrt können mehrere auslösende Ereignisse vor einer Funktion stehen. Auch mehrere ausgeführte Funktionen können zu einem Ergebnis führen. Dabei gelten jeweils alle, mindestens eines oder genau eines. Die vierte Kombination ist eingeschränkt.",
+          body: "Beispiel für einen Split und einen Join. Nach Eingang einer Bestellung müssen zwei Abteilungen unabhängig prüfen. Ein AND startet beide Prüfungen. Erst wenn beide Freigaben vorliegen, darf der nächste Schritt beginnen.\n\nEine Funktion kann über AND, OR oder XOR mehrere mögliche Ergebnisereignisse haben. Umgekehrt können mehrere auslösende Ereignisse vor einer Funktion stehen. Auch mehrere ausgeführte Funktionen können zu einem Ergebnis führen. Dabei gelten jeweils alle, mindestens eines oder genau eines. Die vierte Kombination ist eingeschränkt.",
         },
         {
           title: "Warum ein Ereignis nicht entscheidet",
@@ -409,7 +413,7 @@ export const c4: Chapter = {
           "epk-repair",
           e,
           "sort",
-          "Ordne den Erfolgspfad einer Prüfung.",
+          "Das Team prüft ein eingegangenes Ticket und ist zuständig. Ordne nur diesen Pfad bis zur Zuweisung. Der alternative Pfad bleibt ausgeblendet.",
           [
             "Ticket ist eingegangen",
             "Zuständigkeit prüfen",
@@ -493,6 +497,7 @@ export const c4: Chapter = {
           ["Issue-Tracking-System", "Knowledge Base", "Handbuch"],
           "Das Ticketsystem begleitet den Vorgang. Zur Hilfe nutzt der Support Wissensdatenbank und Handbuch. Ein Anwender ist ein Beteiligter.",
           {
+            graph: service,
             options: [
               "Knowledge Base",
               "Handbuch",
@@ -510,6 +515,7 @@ export const c4: Chapter = {
           ["Anwenderfrage liegt vor"],
           "Die vorherige Aufnahme wird über den Wegweiser verknüpft. Erst die vorliegende Frage ist das auslösende Ereignis.",
           {
+            graph: service,
             options: [
               "Frage recherchieren",
               "Anwenderfrage liegt vor",
@@ -526,6 +532,7 @@ export const c4: Chapter = {
           ["Anwenderfrage einordnen"],
           "Das anschließende XOR verteilt das Ergebnis der Einordnung auf genau einen Pfad.",
           {
+            graph: service,
             options: [
               "Anfrage dokumentieren",
               "Passwort zurücksetzen",
@@ -565,6 +572,7 @@ export const c4: Chapter = {
             "Bezug zur dargestellten Anfrage hergestellt",
           ],
           "Man sieht am XOR sofort die drei alternativen Wege. Die seitlichen Zuordnungen zeigen außerdem direkt, wer zuständig ist und wann die Knowledge Base gebraucht wird.",
+          { graph: service },
         ),
       ],
       summary:
@@ -604,11 +612,12 @@ export const c4: Chapter = {
           "epk-42-a",
           b,
           "diagram",
-          "Teil 1 von 3. Ergänze die Erfassung und die zwei Prüfungen.",
+          "Auftragseingang · Ergänze A bis D. Nach der Erfassung müssen Buchhaltung und Lager unabhängig voneinander prüfen. Die Ware ist entweder verfügbar oder fehlt.",
           ["Auftrag ist erfasst", "AND", "Verfügbarkeit prüfen", "XOR"],
           "Die Erfassung liefert einen Zustand. Beide Prüfungen müssen laufen. Die Verfügbarkeit hat genau zwei sich ausschließende Ergebnisse.",
           {
             graph: order("test"),
+            examGraph: order("exam"),
             level: 2,
             rows: [
               "A · Nach der Erfassung",
@@ -629,7 +638,7 @@ export const c4: Chapter = {
           "epk-42-b",
           b,
           "diagram",
-          "Teil 2 von 3. Ergänze die Lagerergebnisse und die Freigabe zur Rechnung.",
+          "Rechnungsfreigabe · Ergänze E bis H. Die Buchhaltung darf erst dann abrechnen, wenn die Kreditwürdigkeit ausreicht und die Ware auf Lager ist.",
           [
             "Produkt verfügbar",
             "Produkt nicht verfügbar",
@@ -639,6 +648,7 @@ export const c4: Chapter = {
           "Nur die positiven Ergebnisse führen gemeinsam zur Rechnung. Fehlt Ware, wird die Beschaffung informiert.",
           {
             graph: order("result"),
+            examGraph: order("exam"),
             level: 2,
             rows: [
               "E · Richtung Rechnung",
@@ -660,7 +670,7 @@ export const c4: Chapter = {
           "epk-42-c",
           b,
           "diagram",
-          "Teil 3 von 3. Ergänze den Versand samt Dokument, Stelle und Endereignis.",
+          "Versand · Ergänze I bis M. Nach der Rechnungserstellung verschickt das Lager das Produkt zusammen mit dem Beleg. Die Zustellung ist noch nicht bestätigt.",
           [
             "Rechnung ist erstellt",
             "Rechnung",
@@ -671,6 +681,7 @@ export const c4: Chapter = {
           "Die Rechnung ist erst Ausgabe der Buchhaltung und anschließend Eingabe für den Versand im Lager. Die Zustellung ist bei Versand noch nicht bestätigt.",
           {
             graph: order("send"),
+            examGraph: order("exam"),
             level: 2,
             rows: [
               "I · Zustand nach Erstellung",
@@ -695,7 +706,7 @@ export const c4: Chapter = {
           "epk-42-d",
           b + " · Transfer",
           "connect",
-          "Verbinde jedes Prüfungsergebnis mit seiner unmittelbaren Folge.",
+          "Der Vertrieb betreut den Kunden, die Beschaffung besorgt fehlende Ware. Für die Rechnung müssen Kreditwürdigkeit und Bestand ausreichen. Was folgt jeweils direkt aus dem Prüfungsergebnis?",
           [
             "Vertrieb informieren",
             "Beschaffung informieren",
@@ -703,6 +714,7 @@ export const c4: Chapter = {
           ],
           "Die beiden Fehler werden an verschiedene Stellen gemeldet. Beide positiven Prüfungen geben die Rechnung frei.",
           {
+            transfer: true,
             rows: [
               "Kreditwürdigkeit reicht nicht",
               "Ware fehlt",
@@ -896,10 +908,10 @@ const mealRows = [
 const staff = "Antragstellende",
   head = "Abteilungsleitung",
   review = "Weitere Prüfstelle";
-function travel(part: "begin" | "decision" | "end" | "solution") {
-  const begin = part === "begin",
-    choice = part === "decision",
-    end = part === "end";
+function travel(part: "exam" | "begin" | "decision" | "end" | "solution") {
+  const begin = part === "exam" || part === "begin",
+    choice = part === "exam" || part === "decision",
+    end = part === "exam" || part === "end";
   return draw(
     "bpmn",
     [
@@ -1168,7 +1180,7 @@ export const c5: Chapter = {
           "Unterscheide einzelne Daten von ihrem Speicherort. Bei Ereignissen zeigt die Umrandung, wo sie im Ablauf stehen.",
           {
             rows: [
-              "Ein einzelner Datensatz",
+              "Ein einzelnes Dokument mit gefalteter Ecke",
               "Dauerhafte Datenbank",
               "Dünner einfacher Kreis",
               "Doppelter Kreis",
@@ -1187,7 +1199,7 @@ export const c5: Chapter = {
           "bpmn-epk",
           m,
           "multi",
-          "Welche Aussagen treffen auf die Modelle in diesem Kurs zu?",
+          "Welche Aussagen über ePK und BPMN treffen nach den Regeln dieses Kurses zu?",
           [
             "Beide zeigen eine gerichtete Reihenfolge.",
             "Die BPMN erlaubt direkt aufeinanderfolgende Aufgaben.",
@@ -1267,13 +1279,13 @@ export const c5: Chapter = {
           "bpmn-gate-join",
           m,
           "table",
-          "Welche Zusammenführung wird beschrieben?",
+          "Zu welchem Gateway passt die Aussage über das Zusammenführen der Wege? Ein Typ kann nur verzweigen.",
           ["XOR", "OR", "AND", "Ereignisbasiertes Gateway"],
           "Ein OR-Join wartet in dieser Verzweigung nur auf aktivierte Pfade. Ein AND-Join braucht alle. Das ereignisbasierte Gateway hat keine Join-Variante.",
           {
             rows: [
               "Eine der alternativen Kanten genügt",
-              "Alle gestarteten Zweige abwarten",
+              "Alle gewählten Wege abwarten, ungewählte überspringen",
               "Alle eingehenden Kanten abwarten",
               "Für diesen Gateway-Typ ist keine Zusammenführung vorgesehen",
             ],
@@ -1397,6 +1409,7 @@ export const c5: Chapter = {
           ["Hunger festgestellt", "Hunger gestillt"],
           "Der dünne Kreis zeigt den Auslöser, der dicke das Ergebnis. Die Rezeptwahl und das Essen sind Tätigkeiten dazwischen.",
           {
+            graph: flo,
             rows: ["Startereignis", "Endereignis"],
             options: [
               "Hunger festgestellt",
@@ -1412,7 +1425,7 @@ export const c5: Chapter = {
           "bpmn-52-draw",
           both + " · Transfer",
           "case",
-          "Skizziere beide Varianten selbst. Beschreibe, was in jeder Skizze geschieht, wenn nur Salat fertig ist.",
+          "Skizziere auf Papier zwei Wege von Florians Hunger über die Rezeptwahl bis zum Essen. In Variante 1 wählt er Steak, Salat oder beides. In Variante 2 gibt es immer beides. Beschreibe jeweils die Verzweigung und das Zusammenführen. Wann darf Florian essen, wenn erst der Salat fertig ist?",
           [
             "Beide Modelle mit Start, Rezeptwahl, Zubereitung, Mahlzeit und Ende gezeichnet",
             "OR-Split und OR-Join mit optionalem Steak richtig verwendet",
@@ -1420,7 +1433,7 @@ export const c5: Chapter = {
             "Wartebedingung in beiden Varianten erläutert",
           ],
           "Bei OR darf Florian sofort essen, wenn er nur Salat gewählt hat. War auch Steak bestellt, wartet die Zusammenführung darauf. Bei AND wartet Florian immer auf beide Gerichte. Beide Skizzen beginnen mit festgestelltem Hunger und enden mit gestilltem Hunger.",
-          { level: 3 },
+          { transfer: true, level: 3 },
         ),
       ],
       summary:
@@ -1469,6 +1482,7 @@ export const c5: Chapter = {
           "Der Start liegt vor dem Ausfüllen. Die Leitung prüft den Antrag. Nur ihr Ja führt zur Kostenfrage, ihr Nein zur Ablehnung.",
           {
             graph: travel("begin"),
+            examGraph: travel("exam"),
             level: 2,
             rows: [
               "A · Prozessbeginn",
@@ -1489,7 +1503,7 @@ export const c5: Chapter = {
           "bpmn-53-b",
           d,
           "diagram",
-          "Ergänze E bis I. Ein Gateway-Typ wird zweimal benötigt.",
+          "Ergänze E bis I. Die zweite Prüfstelle kann zustimmen oder ablehnen. Bei einer Ablehnung endet der Vorgang nach der Statusänderung. Ein Gateway-Typ wird zweimal benötigt.",
           [
             "XOR",
             "abgelehnt",
@@ -1500,6 +1514,7 @@ export const c5: Chapter = {
           "Die Prüfstelle genehmigt oder lehnt ab. Die direkte Freigabe unter 500 € und die Freigabe nach weiterer Prüfung schließen sich aus. Daher ist G ein XOR-Join. Eine Ablehnung führt nach dem Statuswechsel zum Ende.",
           {
             graph: travel("decision"),
+            examGraph: travel("exam"),
             level: 3,
             rows: [
               "E · Entscheidung nach weiterer Prüfung",
@@ -1522,11 +1537,12 @@ export const c5: Chapter = {
           "bpmn-53-c",
           d,
           "diagram",
-          "Ergänze J und K. Beachte, dass die Reise schon genehmigt wurde.",
+          "Ergänze J und K. Der Antrag ist genehmigt. Der Prozess wartet bis zum Reisetermin und unterscheidet dann Antritt und Absage.",
           ["Zeit-Zwischenereignis", "DR abgesagt"],
           "Der Prozess läuft bereits und wartet auf ein Datum. Die Alternative zum Antritt ist nun die Absage der Dienstreise (DR). Eine Ablehnung wäre früher erfolgt.",
           {
             graph: travel("end"),
+            examGraph: travel("exam"),
             solutionGraph: fullTrip,
             level: 2,
             rows: [
@@ -1545,10 +1561,11 @@ export const c5: Chapter = {
           "bpmn-53-cost",
           d + " · Transfer",
           "single",
-          "Die Leitung stimmt zu. Die Gesamtkosten betragen genau 500 €. Welche Station folgt nach der Kostenentscheidung?",
+          "Bei Dienstreisen unter 500 € genügt die Zustimmung der Leitung, sonst ist eine weitere Freigabe nötig. Die Leitung stimmt zu. Welche Station folgt bei genau 500 €?",
           ["Weitere Prüfstelle"],
           "Die Frage lautet „unter 500 €?“. Bei 500 € ist die Antwort Nein, daher folgt eine weitere Prüfung.",
           {
+            transfer: true,
             options: [
               "Direkt Status „genehmigt“ setzen",
               "Weitere Prüfstelle",
@@ -1561,7 +1578,7 @@ export const c5: Chapter = {
           "bpmn-53-order",
           d + " · Transfer",
           "sort",
-          "Die Reise ist bereits genehmigt und findet statt. Ordne den restlichen Weg.",
+          "Die Dienstreise ist bereits genehmigt und findet statt. Ordne den restlichen Weg.",
           [
             "Auf Reisebeginn warten",
             "Antritt feststellen",
@@ -1570,6 +1587,7 @@ export const c5: Chapter = {
             "Ende „Dienstreise durchgeführt“",
           ],
           "Erst am Reisetermin trennt die Entscheidung Antritt und Absage. Der Status „erledigt“ wird nach der Durchführung gesetzt.",
+          { transfer: true },
         ),
       ],
       summary:

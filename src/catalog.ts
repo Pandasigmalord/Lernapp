@@ -38,8 +38,15 @@ export type Session = {
   loop: boolean;
   mode: string;
   lesson: string;
+  // Present only after submitting an exam with written answers.
+  review?: Record<string, string[]>;
 };
-export type Result = Session & { t: number; score: number; correct: boolean[] };
+export type Result = Session & {
+  t: number;
+  score: number;
+  correct: boolean[];
+  points?: { earned: number; max: number }[];
+};
 export type Data = Record<string, any>;
 export const list = <T extends { t: number }>(data: Data, key: string): T[] =>
   Object.entries(data)
@@ -88,12 +95,12 @@ export function historyOf(data: Data) {
   }
   return { attempts, errors, past, runs, results, done, level };
 }
-export function examPool(pool: Q[]) {
+export function examPool(pool: Q[], includeWritten = false) {
   const groups = chapters.map((c) =>
     shuffle(
       c.lessons.flatMap((l) =>
         l.questions
-          .filter((q) => pool.includes(q) && !free(q))
+          .filter((q) => pool.includes(q) && (includeWritten || !free(q)))
           .map((q) => q.id),
       ),
     ),

@@ -11,6 +11,13 @@
 - [x] Migration, Zugriffsschutz und Browser-Synchronisationslogik mit lokalen Tests
 - [x] [Browser- und Testprotokoll](docs/Tests.md) sowie [Screenshots](docs/Vorschau.md)
 
+## Feedback vom 18.12.2026
+
+- [x] Alle 78 Aufgaben gegen die Theorie der 18 Lektionen durchgesehen, fehlende Beispiele und Aufgabenbezüge ergänzt
+- [x] Theorie vor dem Übungsstart, akutes Problem und langfristige Folge gegenübergestellt, Nachlesen in Übungsrunden
+- [x] ePK in der Standardklausur, verdeckte Teilaufgaben in den Klausurdiagrammen, optionale Freitexte nach Abgabe bewerten
+- [x] Teilpunkte, dezimale IHK-Beispielnote, Auswertung je Kapitel und separate Nachprüfung
+
 ## Für die Inbetriebnahme der Cloud
 
 - [ ] Supabase-Projekt und GitHub OAuth einrichten, zwei öffentliche Actions-Variablen setzen, erneut deployen. [Anleitung](docs/cloud.md)

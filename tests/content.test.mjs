@@ -43,7 +43,7 @@ for (const c of all)
         if (q.rows) assert.equal(q.rows.length, q.answer.length, q.id);
       }
       for (const g of [...lesson.sections, ...lesson.questions]
-        .flatMap((s) => [s.graph, s.solutionGraph])
+        .flatMap((s) => [s.graph, s.solutionGraph, s.examGraph])
         .filter(Boolean)) {
         const ids = g.nodes.map((n) => n.id);
         assert.equal(new Set(ids).size, ids.length);
@@ -59,4 +59,35 @@ test("Import rejects fabricated settings and invalid graph references", () => {
     !validEntry("graph", { kind: "epk", nodes: [], edges: [["x", "y"]] }),
   );
   assert.ok(!validEntry("session", { ids: [] }));
+});
+
+test("DataSol introduces both terms before the first classification", () => {
+  const l = c1.lessons.find((l) => l.id === "ds-order");
+  const q = l.questions.find((q) => q.id === "ds-effects");
+  for (const term of q.options) {
+    assert.ok(l.sections.some((s) => s.title.startsWith(term)));
+    assert.ok(q.tip.toLowerCase().includes(term.toLowerCase()));
+  }
+  assert.equal(q.rows.length, 10);
+});
+test("All parts of an exam diagram use the same unfilled worksheet", () => {
+  const qs = [c4, c5].flatMap((c) => c.lessons.flatMap((l) => l.questions));
+  for (const group of ["epk-42-", "bpmn-53-"]) {
+    const parts = qs.filter(
+      (q) => q.id.startsWith(group) && q.type === "diagram",
+    );
+    assert.equal(parts.length, 3);
+    const sheet = parts[0].examGraph;
+    for (const q of parts) {
+      assert.deepEqual(q.examGraph, sheet);
+      for (const row of q.rows) {
+        const id = row.split(" · ")[0];
+        assert.ok(
+          sheet.nodes.some((n) => n.id === id && n.label === id) ||
+            sheet.edges.some((e) => e[2] === id),
+          id,
+        );
+      }
+    }
+  }
 });

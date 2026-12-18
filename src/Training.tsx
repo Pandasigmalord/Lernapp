@@ -10,8 +10,8 @@ import {
   questions,
   type Data,
 } from "./catalog";
-import { shuffle } from "./grade";
-import { Meter, type Save } from "./Runner";
+import { shuffle, sumPoints, ihk } from "./grade";
+import { Meter, Scoring, type Save } from "./Runner";
 import Ember from "./Ember";
 import { RotateCw, ArrowRight } from "lucide-react";
 export type Begin = (
@@ -37,6 +37,7 @@ export function Training({
     h = historyOf(data);
   const [filter, set] = useState(error ? "Fehler" : id ? "Auswahl" : "Alle");
   const [selected, select] = useState(id ? [id] : lessons.map((l) => l.id));
+  const [written, setWritten] = useState(false);
   const [count, size] = useState(10),
     [minutes, time] = useState(0),
     [loop, repeat] = useState(false);
@@ -55,8 +56,11 @@ export function Training({
   );
   const pool =
     filter === "Fehler" ? h.errors : targets.flatMap((l) => l.questions);
-  const ids = exam ? examPool(pool) : pool.map((q) => q.id);
+  const ids = exam ? examPool(pool, written) : pool.map((q) => q.id);
   const n = Math.min(count, ids.length);
+  const chapterCount = chapters.filter((c) =>
+    c.lessons.some((l) => targets.includes(l)),
+  ).length;
   function toggle(group: string[]) {
     select(
       group.every((x) => selected.includes(x))
@@ -72,11 +76,28 @@ export function Training({
       <section className="panel stack">
         <p>
           {exam
-            ? "Gemischte Aufgaben ohne Hinweise. Die Uhr läuft auch bei einem Reload weiter. Offene Aufgaben ergeben null Punkte."
+            ? "Standardmäßig sind alle Kapitel inklusive ePK dabei. Du kannst die Auswahl eingrenzen. Ein Zeitlimit läuft auch nach einem Neuladen weiter."
             : error
               ? "Nach zwei richtigen Antworten in Folge verschwindet eine Aufgabe hier. Häufige Fehler kommen zuerst."
               : "Stell dir eine eigene Runde zusammen. Du kannst jedes Ziel beliebig oft wiederholen."}
         </p>
+        {exam && (
+          <>
+            <div>
+              <b>Teilpunkte und Beispielnote nach IHK-Schlüssel</b>
+              <Scoring />
+            </div>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={written}
+                onChange={() => setWritten(!written)}
+              />
+              Freitext in den Aufgabenpool aufnehmen und nach der Abgabe selbst
+              bewerten
+            </label>
+          </>
+        )}
         {!error && (
           <div className="wrap">
             {(exam
@@ -88,7 +109,11 @@ export function Training({
                 aria-pressed={x === filter}
                 onClick={() => set(x)}
               >
-                {x}
+                {exam
+                  ? x === "Alle"
+                    ? "Alle Kapitel"
+                    : "Kapitel auswählen"
+                  : x}
               </button>
             ))}
           </div>
@@ -101,6 +126,12 @@ export function Training({
                 <label className="check">
                   <input
                     type="checkbox"
+                    ref={(box) => {
+                      if (box)
+                        box.indeterminate =
+                          c.lessons.some((l) => selected.includes(l.id)) &&
+                          !c.lessons.every((l) => selected.includes(l.id));
+                    }}
                     checked={c.lessons.every((l) => selected.includes(l.id))}
                     onChange={() => toggle(c.lessons.map((l) => l.id))}
                   />
@@ -156,6 +187,12 @@ export function Training({
             </label>
           )}
         </div>
+        {exam && n > 0 && (
+          <small>
+            {Math.min(n, chapterCount)} von {chapterCount} gewählten Kapiteln in
+            dieser Klausur
+          </small>
+        )}
         {n > 0 ? (
           <button
             className="primary"
@@ -351,7 +388,11 @@ export function Stats({ data, start }: { data: Data; start: Begin }) {
           <a key={r.uid} className="listrow" href={"#result/" + r.uid}>
             {new Date(r.t).toLocaleString("de")} · {r.mode}
             <strong>
-              {r.score} / {r.ids.length}
+              {r.mode === "Klausur"
+                ? sumPoints(r).percent +
+                  " % · Note " +
+                  ihk(sumPoints(r).percent).grade
+                : r.score + " / " + r.ids.length}
             </strong>
           </a>
         ))}

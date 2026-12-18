@@ -18,6 +18,17 @@ npm run preview
 
 Der lokale Pfad ist /Lernapp/. Vite konfiguriert das Unterverzeichnis, die Navigation verwendet Hash-URLs. Bei einer Umbenennung auch die Basis in vite.config.ts und die Redirect-URL anpassen. Für die Veröffentlichung unter Settings → Pages die Quelle GitHub Actions wählen. .github/workflows/pages.yml testet und baut main und veröffentlicht dist. Ein erneuter Lauf ist unter Actions → Lernapp Pages möglich. Die PWA hält die letzte installierte Version vor, bis alle Tabs geschlossen sind. Zum Offline-Lernen einmal den Modus auswählen und die Installation des Offline-Speichers abwarten. Bei Speicherbereinigung kann der Browser Daten entfernen.
 
+## Lernen und Übungsklausur
+
+Im [ersten Fall](https://pandasigmalord.github.io/Lernapp/#lesson/ds-order) stehen die Begriffe und ein Beispiel vor den Übungen. Beim Üben öffnet „Theorie nachlesen“ die zugehörigen Abschnitte direkt in der Aufgabe. Ein Transfer verlangt, dass du das Gelernte auf eine weitere Situation anwendest.
+
+Die [Klausur](https://pandasigmalord.github.io/Lernapp/#exam) berücksichtigt standardmäßig alle sechs Kapitel einschließlich ePK. Der Aufgabenpool wird kapitelweise gemischt. Bei mindestens sechs Aufgaben ist in der Standardauswahl jedes Kapitel vertreten. „Kapitel auswählen“ grenzt auf Kapitel oder einzelne Lernziele ein. Welche Themen die Schule tatsächlich prüft, entscheidet die Lehrkraft.
+
+- Pro richtiger Tabellenzeile, Lücke oder Position gibt es einen Punkt. Bei Mehrfachauswahl und Fehlersuche zählen Treffer abzüglich falscher Markierungen, mindestens null. Pauschales Ankreuzen aller Optionen mit enthaltenen Falschantworten ergibt null.
+- Freitext ist optional. Erst bei Abgabe oder Zeitablauf werden die Antworten gesperrt. Du prüfst die ausgefüllten Texte anhand der Musterlösungen und vergibst einen Punkt je erfülltem Kriterium. Der Zwischenstand übersteht ein Neuladen.
+- Die App rundet den erreichten Punkteanteil auf ganze Prozent und verwendet dafür den [dezimalen Schlüssel der IHK München](https://www.ihk-muenchen.de/ihk/documents/Berufliche-Bildung/Pr%C3%BCfermanagement/05.1-Notenschl%C3%BCssel_15.09.20.pdf). Beispiel für die Übung sind 17 von 20 Punkten, also 85 % und die Note 2,0. Gewichtung und Rundung sind eigene Übungsregeln.
+- Die Nachprüfung startet einen eigenen Übungsdurchlauf mit den Aufgaben, in denen Punkte fehlen. Die Klausur bleibt unverändert. Ältere Ergebnisse ohne Teilpunkte behalten die Wertung pro Aufgabe.
+
 ## Speicherung und Datenschutz
 
 Gäste arbeiten im jeweiligen Browser. In den Einstellungen stehen Export, Import und Zurücksetzen bereit. Vor dem Löschen von Website-Daten ein Backup anlegen. Ein lokales Profil schützt auf gemeinsam genutzten Geräten nicht vor Personen mit Zugriff auf das Browserprofil.

@@ -35,7 +35,7 @@ import {
 } from "./catalog";
 import { Training, Deck, Stats, type Begin } from "./Training";
 import { Runner, Report, go, Meter } from "./Runner";
-import Explore from "./Explore";
+import { Theory } from "./Theory";
 import { Editor } from "./Graph";
 import Ember, { Expressions } from "./Ember";
 import Sky from "./scenery";
@@ -331,6 +331,27 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
               <p>{rich(lesson.goal)}</p>
             </div>
           </div>
+          {lesson.sections.some((s) => s.graph) && (
+            <a className="subtle" href="#editor">
+              Eigene Skizze erstellen <ChevronRight size={16} />
+            </a>
+          )}
+          <div className="legend">
+            <span className="lilac">Fachbegriff</span>
+            <span className="amber">Bedingung</span>
+            <span className="mint">Ergebnis & Beispiel</span>
+          </div>
+          <Theory lesson={lesson} />
+          {lesson.simulation && (
+            <Simulation load={data.load ?? 85} set={(n) => put("load", n)} />
+          )}
+          <div className="note stack">
+            <strong className="inline">
+              <Lightbulb size={18} /> Auf den Punkt
+            </strong>
+            {richText(lesson.summary)}
+          </div>
+          <h2>Jetzt üben · {lesson.questions.length} Aufgaben</h2>
           <div className="wrap">
             <button
               className="primary"
@@ -351,44 +372,6 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
               Wiederholen
             </a>
           </div>
-          {lesson.sections.some((s) => s.graph) && (
-            <a className="subtle" href="#editor">
-              Eigene Skizze erstellen <ChevronRight size={16} />
-            </a>
-          )}
-          <div className="legend">
-            <span className="lilac">Fachbegriff</span>
-            <span className="amber">Bedingung</span>
-            <span className="mint">Ergebnis & Beispiel</span>
-          </div>
-          {lesson.sections.map((s, i) => (
-            <section className="panel stack" key={i}>
-              <h2>{s.title}</h2>
-              <p className="prose">{rich(s.body)}</p>
-              {s.graph && <Explore graph={s.graph} />}
-            </section>
-          ))}
-          {lesson.simulation && (
-            <Simulation load={data.load ?? 85} set={(n) => put("load", n)} />
-          )}
-          <div className="note stack">
-            <strong className="inline">
-              <Lightbulb size={18} /> Auf den Punkt
-            </strong>
-            {richText(lesson.summary)}
-          </div>
-          <button
-            className="primary"
-            onClick={() =>
-              start(
-                lesson.questions.map((q) => q.id),
-                "Lektion",
-                id,
-              )
-            }
-          >
-            {lesson.questions.length} Übungen starten <ArrowRight />
-          </button>
           <details>
             <summary>Einzelne Aufgabe wählen</summary>
             {lesson.questions.map((q) => (

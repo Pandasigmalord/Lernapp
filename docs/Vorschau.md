@@ -1,6 +1,6 @@
 # Lernapp im Browser
 
-Screenshots des Produktionsbuilds in Chromium mit simulierten Fenstergrößen. Für die Beispiele wurden nur lokale Teststände verwendet. Die gezeigte Klausur wurde bewusst ohne Antworten abgegeben.
+Screenshots des Produktionsbuilds in Chromium mit simulierten Fenstergrößen. Für die Beispiele wurden nur lokale Teststände verwendet. Die Beispielklausur enthält eine teilweise ausgefüllte Tabelle, eine Sortieraufgabe, eine Mehrfachauswahl und einen selbst bewerteten Freitext.
 
 ## Übersicht
 
@@ -13,10 +13,10 @@ Screenshots des Produktionsbuilds in Chromium mit simulierten Fenstergrößen. F
 ## Unterricht und Übungen
 
 ![Lektion zur Dienstreise](screens/theorie.webp)
-![Interaktive Zuordnung](screens/aufgabe.webp)
+![Akutes Problem und langfristige Folge mit Beispiel](screens/zuordnung.png)
 ![Fehlersuche im Wareneingang](screens/epk.webp)
 ![Eigene Prozesskette](screens/editor.webp)
-![Auswertung ohne abgegebene Antworten](screens/auswertung.webp)
+![Auswertung mit Teilpunkten und Nachprüfung](screens/klausurnote.png)
 
 ## Einstieg und Begleiter
 

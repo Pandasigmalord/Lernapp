@@ -64,6 +64,10 @@ function task(
   return { id, source, prompt, answer, why, type: "text", level: 2, ...extra };
 }
 
+const incident =
+  "DataSol leitet einen Serviceauftrag intern weiter. Während des Urlaubs bleibt er liegen. Die Lieferfrist verstreicht und der Kunde tritt zurück. Auch bei früheren Aufträgen war die Vertretung unklar.";
+const distinction =
+  "Akutes Problem heißt hier, dass etwas im Fall schon schiefläuft. Eine langfristige Folge droht, wenn diese Schwäche bestehen bleibt.";
 const problem = ["Akutes Problem", "Langfristige Folge"];
 const instruments = [
   "Checkliste",
@@ -87,12 +91,16 @@ export const c1: Chapter = {
           body: "DataSol entwickelt Software für Dauerparker. Der Vertrieb gewinnt einen Parkhauskonzern als Kunden und leitet den Serviceauftrag intern weiter. Dann beginnt der Urlaub einer zuständigen Person. Niemand übernimmt die Bearbeitung, der Liefertermin verstreicht und der Kunde tritt zurück.",
         },
         {
-          title: "Was läuft heute schon schief?",
-          body: "Die Geschäftsleitung will vor dem nächsten Wachstumsschritt die tatsächlichen Abläufe klären. Der verpasste Termin ist ein Warnsignal. Angebote werden zweimal kalkuliert, Tickets warten tagelang, die Urlaubsvertretung ist unklar und Kunden hören verschiedene Versionen zum Auftragsstand.",
+          title: "Akutes Problem · Was ist passiert?",
+          body: "Ein akutes Problem kannst du im Fall direkt beobachten. Der Auftrag wurde zu spät bearbeitet. Auch bei früheren Aufträgen gab es Warnzeichen. Angebote werden zweimal kalkuliert, Tickets warten tagelang, die Urlaubsvertretung ist unklar und Kunden hören verschiedene Versionen zum Auftragsstand.",
         },
         {
-          title: "Was droht auf Dauer?",
-          body: "Doppelarbeit kostet Zeit und Geld. Bleiben die Ursachen bestehen, wiederholen sich Fehler und Verzögerungen. Die Kundschaft wird unzufrieden, Vertrauen und Ruf leiden. Weitere Aufträge und Kunden können verloren gehen. Wettbewerber gewinnen an Boden.",
+          title: "Langfristige Folge · Was könnte daraus werden?",
+          body: "Eine langfristige Folge beschreibt ein Risiko für das Unternehmen, wenn das Problem bestehen bleibt. Wiederholte Doppelarbeit erhöht auf Dauer den Aufwand und die Kosten. Bleiben die Ursachen bestehen, wiederholen sich Fehler und Verzögerungen. Die Kundschaft wird unzufrieden, Vertrauen und Ruf leiden. Weitere Aufträge und Kunden können verloren gehen. Wettbewerber gewinnen an Boden.",
+        },
+        {
+          title: "Ein Beispiel zum Unterscheiden",
+          body: "Eine Kundin wartet seit Montag auf eine Antwort. Das ist ein akutes Problem, auch wenn es schon mehrere Tage dauert. Wechselt sie wegen wiederholter Wartezeiten beim nächsten Auftrag zur Konkurrenz, wäre das eine langfristige Folge.\n\nBei DataSol ist der Rücktritt dieses einen Kunden schon passiert. Dass weitere Kunden abspringen könnten, ist das Risiko für die Zukunft.",
         },
         {
           title: "Einzelfehler oder Systemfehler?",
@@ -127,7 +135,7 @@ export const c1: Chapter = {
             "Lieferfrist verstreicht",
             "Kunde tritt zurück",
           ],
-          "Die Übergabe ist die entscheidende Schnittstelle. Der Rücktritt folgt auf die versäumte Frist.",
+          "Der Vertrieb hat den Auftrag weitergeleitet. Bei der Übergabe an die nächste Stelle fehlt die Bearbeitung. Der Rücktritt folgt auf die versäumte Frist.",
           {
             type: "sort",
             options: [
@@ -143,22 +151,25 @@ export const c1: Chapter = {
         task(
           "ds-effects",
           "S. 2 · 1.1 · Lösung aus dem Blatt",
-          "Ordne Beobachtungen und längerfristige Risiken ein.",
+          "Was ist bei DataSol bereits schiefgelaufen und was droht auf Dauer? Ordne jede Aussage ein.",
           [0, 1, 1, 0, 1, 0, 0, 1, 0, 1].map((i) => problem[i]),
-          "Der konkrete Vertragsverlust ist bereits eingetreten. Wiederholungen, zusätzliche Kosten und weitere Kundenverluste beschreiben das längerfristige Risiko.",
+          "Ein seit Tagen offenes Ticket ist bereits beobachtbar. Wiederholen sich solche Verzögerungen, kann das Vertrauen sinken. Ebenso ist die doppelte Kalkulation das konkrete Problem, dauerhaft höhere Kosten sind eine mögliche Folge.",
           {
             type: "table",
+            tip:
+              distinction +
+              " Beispiel aus dem Versandhandel · Ein Paket geht an die falsche Adresse. Bei wiederholten Pannen könnten Stammkunden abwandern.",
             options: problem,
             rows: [
               "Doppelte Angebotskalkulation",
               "Dauerhaft höhere Kosten und Mehrarbeit",
               "Verlust weiterer Kunden und Aufträge",
               "Unklare Vertretung im Urlaub",
-              "Wiederkehrende Verzögerungen und Fehler",
+              "Auch künftige Aufträge könnten sich verzögern oder Fehler enthalten",
               "Seit Tagen offene Tickets",
               "Widersprüchliche Auskünfte",
-              "Unzufriedenheit und Vertrauensverlust",
-              "Serviceauftrag verspätet bearbeitet",
+              "Auf Dauer sinken Kundenzufriedenheit und Vertrauen",
+              "Serviceauftrag nicht fristgerecht bearbeitet",
               "Rufschaden und Wettbewerbsnachteile",
             ],
           },
@@ -166,14 +177,14 @@ export const c1: Chapter = {
         task(
           "ds-analysis",
           "S. 2 · 1.2 · Lösung aus dem Blatt",
-          "Ist der Verlust vor allem ein persönliches oder ein strukturelles Problem? Begründe anhand der Übergabe.",
+          "Ist der Vertragsverlust eher ein persönlicher Fehler oder ein strukturelles Problem? Begründe mit der Übergabe und der Gefahr einer Wiederholung.",
           [
             "Weiterleitung erwähnt",
             "Vertretungslücke erläutert",
             "Fehlende Kontrolle und Wiederholungsgefahr begründet",
           ],
           "Der Vertrieb gab den Auftrag weiter. Es fehlten eine verbindliche Vertretung und die Kontrolle, ob die Bearbeitung begann. Dieselbe Lücke kann weitere Aufträge treffen. Das spricht für eine strukturelle Ursache.",
-          { type: "case", level: 3 },
+          { type: "case", level: 3, context: incident },
         ),
         task(
           "ds-evidence",
@@ -186,6 +197,7 @@ export const c1: Chapter = {
           "Eine wiederkehrende Lücke in der Zuständigkeit erklärt die Ausfälle. Der reine wirtschaftliche Schaden zeigt noch keine Ursache.",
           {
             type: "multi",
+            context: incident,
             options: [
               "Der Vertrag ist lukrativ.",
               "Ähnliche Probleme treten wiederholt auf.",
@@ -207,7 +219,7 @@ export const c1: Chapter = {
         },
         {
           title: "Beim Bearbeiten",
-          body: "Einheitliche Schritte für Angebote und Kundenanfragen helfen allen Beteiligten. Ein Prozessdiagramm zeigt die Reihenfolge. Eine Checkliste sichert einzelne Schritte. Im Ticketsystem lässt sich jede Anfrage nachverfolgen. Die Aufgabenverwaltung verteilt Arbeit und kontrolliert Termine.",
+          body: "Einheitliche Schritte für Angebote und Kundenanfragen helfen allen Beteiligten. Ein Prozessdiagramm zeigt die Reihenfolge. Eine Checkliste sichert einzelne Schritte. Im Ticketsystem lässt sich jede Anfrage nachverfolgen. Im Aufgabenmanagement verteilt das Team Arbeit und kontrolliert Termine.",
         },
         {
           title: "Beispiel für eine Übergabe",
@@ -234,7 +246,7 @@ export const c1: Chapter = {
         task(
           "ds-prevent",
           "S. 2 · 1.3 · Lösung aus dem Blatt",
-          "Plane Änderungen für DataSol. Wie verhinderst du eine zweite verlorene Übergabe?",
+          "Entwirf einen Übergabeplan für DataSol. Wer übernimmt Aufträge und Tickets bei Urlaub oder Krankheit? Wie werden Bearbeitung, Übersicht, Kontrolle und Information des Teams geregelt?",
           [
             "Verantwortung für Aufträge und Tickets geklärt",
             "Urlaub und Krankheit geregelt",
@@ -243,7 +255,7 @@ export const c1: Chapter = {
             "Team informiert",
           ],
           "Weise jedem Vorgang eine zuständige Rolle samt Vertretung zu. Gib für Angebote und Anfragen feste Schritte vor, halte den Status zentral fest und prüfe offene Vorgänge regelmäßig. Informiere das Team über die neuen Regeln.",
-          { type: "case" },
+          { type: "case", context: incident },
         ),
         task(
           "ds-tools",
@@ -283,13 +295,14 @@ export const c1: Chapter = {
         task(
           "ds-bonus",
           "S. 2 · Bonus · Eigener Lösungsvorschlag",
-          "Wie regelt dein Ausbildungsbetrieb Urlaub und Krankheit? Erkläre an einem anonymen Beispiel, wie Transparenz entsteht.",
+          "Wie regelt dein Ausbildungsbetrieb oder ein erfundenes Team Urlaub und Krankheit? Erkläre an einem anonymen Beispiel, wie Transparenz entsteht.",
           [
             "Geplante Abwesenheit beschrieben",
             "Kurzfristigen Ausfall berücksichtigt",
             "Sichtbarkeit offener Aufgaben erläutert",
           ],
           "Beispiel aus einem fiktiven Betrieb. Vor dem Urlaub wird die Übergabeliste gemeinsam geprüft. Bei Krankheit springt der im Dienstplan benannte Support ein. Das Team sieht im Ticketsystem, was noch offen ist. Andere betriebliche Lösungen sind möglich.",
+          { transfer: true },
         ),
       ],
     },
@@ -316,7 +329,7 @@ export const c2: Chapter = {
         },
         {
           title: "Wie greifen beide ineinander?",
-          body: "Die Aufbauorganisation benennt eine Vertretung. Die Ablauforganisation regelt, wie diese Vertretung offene Tickets übernimmt und dokumentiert. Abteilungen brauchen eindeutige Aufgaben und abgestimmte Übergaben. Auch die internen Schritte gehören dokumentiert.",
+          body: "Die Aufbauorganisation benennt eine Vertretung. Die Ablauforganisation regelt, wie diese Vertretung offene Tickets übernimmt und dokumentiert. Abteilungen brauchen eindeutige Aufgaben und abgestimmte Übergaben. Auch interne Arbeitsanweisungen gehören zum Ablauf. Das gilt etwa für die Frage, wie und wo du einen Bericht ablegst.",
         },
       ],
       summary:
@@ -377,6 +390,7 @@ export const c2: Chapter = {
             "Zuordnung begründet",
           ],
           "Die Teamleitung ist für Releases verantwortlich und darf die Freigabe erteilen. Das regelt eine Befugnis, also den Aufbau. Vor jedem Release wird getestet, dann dokumentiert und schließlich veröffentlicht. Das regelt die Abfolge, also den Ablauf.",
+          { transfer: true },
         ),
         task(
           "org-transfer-auto",
@@ -384,7 +398,12 @@ export const c2: Chapter = {
           "Eine Regel schreibt vor, an welchem Ort ein Server geprüft wird. Welcher Bereich ist betroffen?",
           [action],
           "Wo eine konkrete Tätigkeit stattfindet, betrifft die räumliche Gestaltung des Ablaufs.",
-          { type: "single", options: [structure, action], level: 1 },
+          {
+            transfer: true,
+            type: "single",
+            options: [structure, action],
+            level: 1,
+          },
         ),
       ],
     },
@@ -405,6 +424,10 @@ export const c2: Chapter = {
         {
           title: "Beispiel mit einer Störung",
           body: "Um 22.00 Uhr fallen die Systeme aus und der Kunde meldet die Störung. Um 22.10 Uhr reagiert das Team. Ab 22.40 Uhr läuft alles wieder, um 23.00 Uhr ist der Vorgang dokumentiert und geschlossen. Das ergibt 10 Minuten Reaktionszeit, 40 Minuten Ausfallzeit und 60 Minuten Durchlaufzeit.",
+        },
+        {
+          title: "Auslastung und Puffer berechnen",
+          body: "Eine Personenstunde ist eine Stunde Arbeit einer Person. Zwei Personen haben in vier Stunden zusammen acht Personenstunden zur Verfügung.\n\nAuslastung = verplante Zeit ÷ verfügbare Zeit × 100. Bei sechs verplanten Stunden sind das 6 ÷ 8 × 100 = 75 %.\nPuffer = verfügbare Zeit − verplante Zeit. Es bleiben 8 − 6 = 2 Personenstunden frei.",
         },
         {
           title: "Wo entsteht der Konflikt?",
@@ -469,6 +492,7 @@ export const c2: Chapter = {
           ["85", "3"],
           "17 geteilt durch 20 ergibt 0,85, also 85 %. 20 minus 17 ergibt 3 Personenstunden Reserve.",
           {
+            transfer: true,
             type: "gap",
             rows: ["Auslastung in Prozent", "Freie Personenstunden"],
           },
@@ -476,7 +500,7 @@ export const c2: Chapter = {
         task(
           "capacity-incident",
           "S. 4 · 2.3 · Lösung aus dem Blatt, Beispiel ergänzt",
-          "Ein nächtlicher Serverumzug bindet das ganze Team. Ein wichtiger Dienst fällt aus. Erkläre das Dilemma, mögliche Folgen und konkrete Maßnahmen.",
+          "Ein nächtlicher Serverumzug bindet das ganze Team. Ein wichtiger Dienst fällt aus. Welche beiden Ziele konkurrieren? Erkläre die Folgen für Wartung und SLA. Nenne zwei Maßnahmen und begründe, warum der Konflikt trotzdem bleibt.",
           [
             "Kapazitäten und beide Ziele benannt",
             "Konsequenzen für Wartung und SLA erklärt",
@@ -496,6 +520,7 @@ export const c2: Chapter = {
             "Priorisierung und Reserve begründet",
           ],
           "Ein Entwicklungsteam verplant alle Stunden für neue Funktionen. Ein dringender Produktionsfehler verschiebt die Lieferung. Eine rotierende Bereitschaft reserviert Zeit für schwere Störungen. Weniger Funktionen pro Woche können so verlässlichere Reaktionszeiten ermöglichen.",
+          { transfer: true },
         ),
       ],
     },
@@ -665,7 +690,7 @@ export const c3: Chapter = {
         task(
           "flow-own",
           "S. 5 · 3.2 · Lösung aus dem Blatt",
-          "Erkläre für jede Kategorie den strategischen Nutzen und nenne jeweils ein Beispiel bei DataSol.",
+          "DataSol entwickelt und verkauft Parkhaussoftware. Erkläre den Nutzen von Führungs-, Kern- und Unterstützungsprozessen und nenne jeweils ein Beispiel für DataSol.",
           [
             "Führung mit Nutzen und Beispiel",
             "Kernprozess mit Nutzen und Beispiel",
@@ -688,14 +713,14 @@ export const c3: Chapter = {
         task(
           "flow-loss",
           "S. 5 · 3.3 · Lösung aus dem Blatt",
-          "Begründe, wie eine Störung im Unterstützungsprozess die Wertschöpfung von DataSol trifft.",
+          "Erkläre am verlorenen Servicevertrag, wie eine Lücke in der Personalplanung den Kernprozess und den Umsatz von DataSol beeinflusst.",
           [
             "Fehlende Vertretung als Ursache benannt",
             "Blockierte Auftragsabwicklung eingeordnet",
             "Rücktritt und Umsatzverlust erklärt",
           ],
           "Die Personalplanung sicherte die Vertretung nicht ab. Deshalb kam der Kernprozess Auftragsabwicklung zum Stillstand. Der Kunde trat wegen des verpassten Termins zurück und der geplante Umsatz entfiel.",
-          { type: "case", level: 3 },
+          { type: "case", level: 3, context: incident },
         ),
       ],
     },
@@ -790,11 +815,12 @@ export const c3: Chapter = {
         task(
           "wkd-follow",
           "S. 6–7 · 3.5b · Eigener Lösungsvorschlag",
-          "Sortiere die Hauptprozesse. Der parallele Abschnitt bildet hier einen gemeinsamen Schritt.",
+          "Lies die DataSol-Prozesslandkarte von der Beratung bis zur Betreuung. Ordne die Schritte und fasse die beiden parallelen Wege als einen Schritt auf.",
           chain,
           "Nach Beratung und Angebot kommt der Vertragsabschluss. Auf Planung und parallele Umsetzung folgen Implementierung, Servicebetrieb und Betreuung.",
           {
             type: "sort",
+            graph: delivery,
             options: [3, 0, 6, 1, 4, 7, 5, 2].map((i) => chain[i]),
             level: 3,
           },
@@ -807,6 +833,7 @@ export const c3: Chapter = {
           "Die untergeordneten Tätigkeiten konkretisieren einen größeren Schritt. Zum Beispiel ermittelt das Team den Aufwand, um das Angebot zu erstellen.",
           {
             type: "connect",
+            graph: delivery,
             options: [offer, plan, solve, operate, care],
             rows: [
               "Schnittstellen einrichten",
@@ -940,6 +967,7 @@ export const c6: Chapter = {
             "Drei stimmige Zielebenen gebildet",
           ],
           "Prozessmanagement plant, organisiert und kontrolliert Abläufe vom Auslöser bis zum Ergebnis, um sie regelmäßig zu verbessern. Aus dem Leitbild eines verlässlichen Partners kann die Strategie eines einheitlichen Service folgen. Im Alltag erhält jedes Ticket innerhalb einer definierten Frist eine zuständige Rolle.",
+          { transfer: true },
         ),
       ],
     },
@@ -954,7 +982,7 @@ export const c6: Chapter = {
         },
         {
           title: "Vom Modell zur Verbesserung",
-          body: "Ein WKD zeigt, wo im Unternehmen ein Problem wirkt. ePK und BPMN zeigen im Detail, an welcher Übergabe etwas stockt. Das Team beschreibt den Ist-Ablauf, legt ein Ziel fest, ändert den Prozess, prüft die Wirkung und passt ihn erneut an.",
+          body: "Ein WKD zeigt, wo im Unternehmen ein Problem wirkt. ePK und BPMN zeigen im Detail, an welcher Übergabe etwas stockt. Der Ist-Ablauf beschreibt die Arbeit, wie sie heute tatsächlich stattfindet. Das Team erfasst diesen Ablauf, legt ein Ziel fest, ändert den Prozess, prüft die Wirkung und passt ihn erneut an.",
         },
         {
           title: "Beispiel · Die Übergabe messen",
@@ -1031,7 +1059,14 @@ export const c6: Chapter = {
             "Vorteil 5 mit Fallbezug und Begründung",
           ],
           "1. Eine feste Vertretung sichert die Vertragserfüllung im Urlaub. 2. Die tägliche Kontrolle offener Tickets kürzt Liegezeiten. 3. Eindeutige Zuweisung vermeidet doppelte Kalkulationen und spart Kosten. 4. Ein zentraler Status macht den Bearbeitungsstand nachvollziehbar. 5. Einheitliche Auskünfte vermeiden Widersprüche und stärken das Vertrauen der Kunden.",
-          { type: "case", level: 3 },
+          {
+            type: "case",
+            level: 3,
+            transfer: true,
+            context:
+              incident +
+              " Außerdem kalkuliert das Team Angebote doppelt, lässt Tickets liegen und gibt widersprüchliche Auskünfte.",
+          },
         ),
         task(
           "pm-verify",
@@ -1040,6 +1075,7 @@ export const c6: Chapter = {
           ["Anteil verspäteter Aufträge bei Abwesenheiten"],
           "Vergleiche den Anteil vor und nach Einführung der Regel bei ähnlichen Bedingungen. Die übrigen Größen zeigen keine Termintreue.",
           {
+            transfer: true,
             type: "single",
             options: [
               "Zahl der Abteilungen",

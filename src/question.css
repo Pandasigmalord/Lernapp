@@ -1,0 +1,252 @@
+.ex {
+  --ex-dim: #b0b4c6;
+  --ex-good: var(--green, #68e6a3);
+  --ex-bad: #ff9a97;
+  --ex-accent: var(--purple, #bcabff);
+  --ex-quiet: #ffffff06;
+  --ex-edge: #ffffff25;
+  display: grid;
+  gap: 1.05rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+.ex > h3 {
+  margin: 0;
+  white-space: pre-line;
+  font-size: clamp(1.05rem, 3vw, 1.28rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.43;
+}
+.ex .ex-caption,
+.ex small {
+  color: var(--ex-dim);
+  font-size: 0.87rem;
+}
+.ex .ex-stack,
+.ex .ex-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+}
+.ex :is(.ex-stack button, .ex-row input, textarea) {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+  min-width: 0;
+  color: inherit;
+  background: var(--ex-quiet);
+  border: 1px solid var(--ex-edge);
+  border-radius: 0.82rem;
+  padding: 0.7rem 0.85rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+  letter-spacing: normal;
+  box-shadow: none;
+}
+.ex :is(.ex-stack button, .ex-row input, textarea):focus-visible {
+  outline: 3px solid var(--ex-accent);
+  outline-offset: 3px;
+}
+.ex :is(.ex-row input, textarea) {
+  width: 100%;
+  background: #07091150;
+  resize: vertical;
+  scroll-margin-block: 4.5rem;
+}
+.ex :is(.ex-row input, textarea)::placeholder {
+  color: var(--ex-dim);
+}
+.ex textarea {
+  white-space: pre-wrap;
+}
+.ex .ex-stack button {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.ex .ex-stack svg {
+  flex-shrink: 0;
+}
+.ex .ex-stack button:disabled {
+  opacity: 1;
+  cursor: default;
+  transform: none;
+}
+.ex .ex-stack button[aria-pressed="true"] {
+  border-color: var(--ex-accent);
+  background: #a289ff18;
+}
+.ex .ex-stack :is(button.ex-choice, .ex-available) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.ex .ex-index,
+.ex .ex-marker {
+  display: inline-grid;
+  place-items: center;
+  height: 1.75rem;
+  min-width: 1.75rem;
+  color: var(--ex-dim);
+  font-size: 0.88rem;
+  font-weight: 650;
+  border-radius: 0.48rem;
+  background: #ffffff0b;
+}
+.ex .ex-marker {
+  height: 1.2rem;
+  min-width: 1.2rem;
+  border: 1.5px solid #ffffff50;
+  border-radius: 0.35rem;
+}
+.ex .ex-radio {
+  border-radius: 100%;
+}
+.ex [aria-pressed="true"] .ex-marker {
+  color: #141423;
+  background: var(--ex-accent);
+  border-color: var(--ex-accent);
+}
+.ex .ex-good,
+.ex .ex-wrong {
+  display: inline-flex;
+}
+.ex .ex-good,
+.ex .ex-correction {
+  color: var(--ex-good);
+}
+.ex .ex-wrong {
+  color: var(--ex-bad);
+}
+.ex .ex-correction {
+  grid-column: 1/-1;
+  font-size: 0.9rem;
+}
+.ex .ex-label,
+.ex .ex-stack button.ex-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.ex .ex-row,
+.ex .ex-step {
+  display: grid;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  background: var(--ex-quiet);
+  border: 1px solid var(--ex-edge);
+  border-radius: 0.9rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ex .ex-stack [data-state="right"] {
+  border-color: var(--ex-good);
+  background: #32c38810;
+}
+.ex .ex-stack [data-state="wrong"] {
+  border-color: var(--ex-bad);
+  background: #ff8b8510;
+}
+.ex .ex-stack button.ex-select {
+  border-radius: 0.6rem;
+}
+.ex .ex-select[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.ex .ex-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0.5rem;
+  gap: 0.25rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--ex-accent);
+}
+.ex .ex-stack .ex-menu button {
+  border-radius: 0.5rem;
+}
+.ex .ex-next {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #ffffff47;
+  font-size: 0.9rem;
+  color: var(--ex-dim);
+  padding: 0.9rem;
+  border-radius: 0.8rem;
+}
+.ex .ex-step {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.ex .ex-step[draggable="true"] {
+  cursor: grab;
+}
+.ex [data-drop="true"] {
+  border-color: var(--ex-accent);
+  background: #ad90ff20;
+}
+.ex .ex-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  grid-column: 1/-1;
+}
+.ex .ex-stack .ex-actions button {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.ex .ex-actions button:disabled {
+  opacity: 0.45;
+}
+.ex .ex-available svg {
+  color: var(--ex-accent);
+}
+.ex .ex-note {
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  background: #ad90ff10;
+  white-space: pre-line;
+}
+.ex .ex-note > strong {
+  color: var(--ex-accent);
+}
+.ex ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.4rem;
+}
+@media (hover: hover) {
+  .ex .ex-stack button:enabled:hover {
+    background-color: #ad90ff1c;
+    border-color: var(--ex-accent);
+  }
+}
+@supports (container-type: inline-size) {
+  .ex .ex-stack {
+    container-type: inline-size;
+  }
+  @container (min-width:28rem) {
+    .ex .ex-row {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+    .ex .ex-actions {
+      grid-column: auto;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex .ex-stack button {
+    transition: none;
+  }
+}

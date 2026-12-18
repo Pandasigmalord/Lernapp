@@ -34,6 +34,7 @@ export type Session = {
   i: number;
   answers: Record<string, string[]>;
   end: number;
+  minutes?: number;
   loop: boolean;
   mode: string;
   lesson: string;

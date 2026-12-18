@@ -22,7 +22,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
  const r=e.request
  if(r.method!=='GET'||r.headers.has('authorization'))return
- const target=r.url===self.registration.scope?new URL('index.html',r.url).href:r.url
+ const url=new URL(r.url);url.hash='';if(url.search)return;const target=url.href===self.registration.scope?new URL('index.html',url).href:url.href
  if(!paths.includes(target))return
  e.respondWith(caches.open(cacheName).then(async c=>await c.match(target)||fetch(r)))
 })

@@ -1,7 +1,8 @@
 import type { Chapter, Graph, Q } from "./types";
 
 const binary = ["Richtig", "Falsch"];
-const process = (id: string, label: string) => ({
+const process = (id: string, label: string, parts?: string[]) => ({
+  parts,
   id,
   label,
   shape: "process",
@@ -10,14 +11,33 @@ const delivery: Graph = {
   kind: "wkd",
   nodes: [
     process("a", "Kunden beraten"),
-    process("b", "Angebot erstellen"),
+    process("b", "Angebot erstellen", [
+      "Leistungsumfang definieren",
+      "Aufwand kalkulieren",
+      "Angebot dokumentieren",
+    ]),
     process("c", "Vertrag abschließen"),
-    process("d", "Projekt planen"),
+    process("d", "Projekt planen", [
+      "Projektauftrag anlegen",
+      "Ressourcen zuweisen",
+      "Terminplan erstellen",
+    ]),
     process("e", "Hardware beschaffen"),
-    process("f", "Lösung entwickeln"),
+    process("f", "Lösung entwickeln", [
+      "Software konfigurieren",
+      "Schnittstellen einrichten",
+      "Tests durchführen",
+    ]),
     process("g", "System implementieren"),
-    process("h", "Service betreiben"),
-    process("i", "Kunden betreuen"),
+    process("h", "Service betreiben", [
+      "Tickets erfassen",
+      "Incidents bearbeiten",
+      "SLA überwachen",
+    ]),
+    process("i", "Kunden betreuen", [
+      "Feedback einholen",
+      "Service-Reviews durchführen",
+    ]),
   ],
   edges: [
     ["a", "b"],

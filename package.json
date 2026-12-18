@@ -1,27 +1,27 @@
 {
   "name": "lernapp",
   "version": "1.0.0",
-  "description": "",
+  "description": "Modularer Lernraum für die Berufsschule mit lokalem Fortschritt und optionaler Cloud-Synchronisation",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs"
   },
-  "keywords": [],
-  "author": "",
   "type": "module",
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "lucide-react": "^1.94.0",
     "prettier": "^3.10.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
-  },
-  "private": true
+  }
 }

@@ -9,7 +9,9 @@ export function validEntry(k: string, v: any): boolean {
   if (!obj(v)) return false;
   if (k === "prefs")
     return (
+      Object.keys(v).every((k) => ["name", "hidden", "still"].includes(k)) &&
       str(v.name) &&
+      v.name.length <= 32 &&
       typeof v.hidden === "boolean" &&
       typeof v.still === "boolean"
     );
@@ -33,6 +35,7 @@ export function validEntry(k: string, v: any): boolean {
           str(n.id) &&
           str(n.label) &&
           str(n.shape) &&
+          !(n.shape in Object.prototype) &&
           (!n.lane || str(n.lane)) &&
           n.col == null &&
           n.row == null,
@@ -59,12 +62,15 @@ export function validEntry(k: string, v: any): boolean {
       num(v.i) &&
       v.i < v.ids.length &&
       num(v.end) &&
+      (v.minutes === undefined || (num(v.minutes) && v.minutes <= 240)) &&
       obj(v.answers) &&
       Object.values(v.answers).every(arr) &&
       (k === "session" ||
         (num(v.t) &&
           num(v.score) &&
+          v.score <= v.ids.length &&
           Array.isArray(v.correct) &&
+          v.correct.length === v.ids.length &&
           v.correct.every((s: any) => typeof s === "boolean")))
     );
   return false;

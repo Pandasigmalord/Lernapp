@@ -31,6 +31,7 @@ export type Graph = {
     shape: string;
     label: string;
     lane?: string;
+    parts?: string[];
     row?: number;
     col?: number;
   }[];

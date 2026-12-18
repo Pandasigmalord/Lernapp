@@ -4,6 +4,8 @@ import { Question } from "./Question";
 import { grade, free, answered, shuffle } from "./grade";
 import Ember from "./Ember";
 import {
+  chapters,
+  lessons,
   question,
   parent,
   pct,
@@ -111,6 +113,7 @@ export function Runner({ data, put }: { data: Data; put: Save }) {
     go("run");
   }
   const previous = data[key(i - 1)];
+  const prior = historyOf(data).past(q).at(-2);
   const mood = exam
     ? "idle"
     : marked
@@ -144,9 +147,11 @@ export function Runner({ data, put }: { data: Data; put: Save }) {
               ? "Die Auswertung bekommst du nach der Abgabe."
               : marked
                 ? current.ok
-                  ? historyOf(data).past(q).length > 1
-                    ? "Das sitzt langsam!"
-                    : "Richtig gelöst!"
+                  ? prior && !prior.ok
+                    ? "Diesmal richtig! Das hast du dir gemerkt."
+                    : historyOf(data).past(q).length > 1
+                      ? "Das sitzt langsam!"
+                      : "Richtig gelöst!"
                   : "Noch nicht ganz. Schau dir die Erklärung an."
                 : parent.get(q.id)?.title}
           </b>
@@ -283,6 +288,17 @@ export function Report({
     old = h.results.filter(
       (x) => x.t < r.t && x.mode === r.mode && x.lesson === r.lesson,
     );
+  const priority = lessons
+    .flatMap((l) => {
+      const failed = r.ids.filter(
+        (id, j) => parent.get(id) === l && !r.correct[j],
+      );
+      return failed.length ? [{ l, failed }] : [];
+    })
+    .sort((a, b) => b.failed.length - a.failed.length);
+  const complete = chapters.find(
+    (c) => c.lessons.some((l) => l.id === r.lesson) && c.lessons.every(h.done),
+  );
   const record =
     old.length > 0 && old.every((x) => pct(x.score, x.ids.length) < ratio);
   const mood =
@@ -317,8 +333,9 @@ export function Report({
                 : "Bleib dran. Jeder Versuch hilft."}
         </h2>
         <p>
-          Ein Punkt pro vollständig gelöster Aufgabe. Freitext zählt nach deiner
-          Selbstbewertung.
+          Ein Punkt pro vollständig gelöster Aufgabe.{" "}
+          {r.mode !== "Klausur" &&
+            "Freitext zählt nach deiner Selbstbewertung."}
         </p>
         <div className="wrap">
           <button className="primary" onClick={() => replay(r)}>
@@ -332,6 +349,28 @@ export function Report({
           </a>
         </div>
       </section>
+      {complete && (
+        <strong className="inline">
+          <CheckCircle2 size={20} />
+          Kapitel abgeschlossen · {complete.title}
+        </strong>
+      )}
+      {priority.length > 0 && (
+        <section className="panel stack">
+          <h2>Hier lohnt sich eine Wiederholung</h2>
+          {priority.map(({ l, failed }) => (
+            <a className="listrow" key={l.id} href={"#review/" + l.id}>
+              <div>
+                {l.title}
+                <p>
+                  {failed.length} Fehler · {l.goal}
+                </p>
+              </div>
+              <ArrowRight size={18} />
+            </a>
+          ))}
+        </section>
+      )}
       <h2>Deine Antworten</h2>
       {r.ids.map((id, i) => {
         const q = question.get(id);

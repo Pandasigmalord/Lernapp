@@ -88,3 +88,34 @@ export default function Ember({
     />
   );
 }
+
+export function Expressions({ still }: { still: boolean }) {
+  const [open, show] = useState(false);
+  const labels = [
+    "Ruhig",
+    "Fröhlich",
+    "Traurig",
+    "Nachdenklich",
+    "Aufgeregt",
+    "Schlafend",
+    "Feiernd",
+    "Ermutigend",
+    "Überrascht",
+    "Lesend",
+  ];
+  return (
+    <details onToggle={(e) => show(e.currentTarget.open)}>
+      <summary>Embers zehn Animationen ansehen</summary>
+      {open && (
+        <div className="emotions">
+          {moods.map((m, i) => (
+            <div key={m}>
+              <Ember size={92} mood={m} still={still} />
+              {labels[i]}
+            </div>
+          ))}
+        </div>
+      )}
+    </details>
+  );
+}

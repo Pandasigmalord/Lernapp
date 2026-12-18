@@ -1,3 +1,4 @@
+import { rich } from "./rich";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import {
@@ -14,7 +15,6 @@ import {
   GraduationCap,
   Menu,
   X,
-  CheckCheck,
   Target,
   HardDrive,
   BookOpenCheck,
@@ -35,8 +35,9 @@ import {
 } from "./catalog";
 import { Training, Deck, Stats, type Begin } from "./Training";
 import { Runner, Report, go, Meter } from "./Runner";
-import { Diagram, Editor } from "./Graph";
-import Ember from "./Ember";
+import Explore from "./Explore";
+import { Editor } from "./Graph";
+import Ember, { Expressions } from "./Ember";
 import Sky from "./scenery";
 import Simulation from "./Simulation";
 import "./base.css";
@@ -52,28 +53,6 @@ const links = [
   ["stats", "Statistik", ChartNoAxesColumn],
   ["settings", "Einstellungen", Settings2],
 ] as const;
-function rich(s: string) {
-  const terms =
-    /(\b(?:BPMN|ePK|WKD|XOR|AND|OR|SLA|ISO 9001|Vertrieb|Serviceauftrag|Liefertermin|Urlaubsvertretung|Vertretung|Vertrag|Störung|Schnittstelle|Ticket|Kundenzufriedenheit|Bearbeitungsstand|Verantwortung|Freigabe|DataSol|[A-ZÄÖÜ][a-zäöüß]*(?:prozess(?:e|en)?|zeit(?:en)?|organisation|fluss|auslastung|ziel(?:e)?|management)|Gateway[s]?|Funktion(?:en)?|Ereignis(?:se)?|Aktivität(?:en)?|Pool[s]?|Lane[s]?|Leitbild|Prozess(?:e)?|Puffer|Kontrollfluss|Wertschöpfung|Organisationseinheit(?:en)?|Informationsobjekt(?:e)?|Eingabe[n]?|Ausgabe[n]?|Ergebnis(?:se)?|Konnektor(?:en)?|Prozesswegweiser)\b|\b(?:nur|niemals|mindestens|höchstens|genau ein(?:e|en)?|gleichzeitig|entweder|wenn|sonst|oder mehrere|nicht|parallel)\b|[0-9]+(?:[.,][0-9]+)?\s*(?:%|€|Minuten|Stunden)|„[^“]+“)/g;
-  return s.split(terms).map((w, i) =>
-    i % 2 ? (
-      <span
-        className={
-          /^(Ergebnis|Ausgabe|„|[0-9])/.test(w)
-            ? "mint"
-            : /^[a-z]/.test(w)
-              ? "amber"
-              : "lilac"
-        }
-        key={i}
-      >
-        {w}
-      </span>
-    ) : (
-      w
-    ),
-  );
-}
 function Root() {
   const st = useStore();
   if (!st.ready) return <main>Lernraum wird geöffnet …</main>;
@@ -85,7 +64,12 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
   const [path, route] = useState(location.hash.slice(1) || "home"),
     [menu, toggle] = useState(false);
   const [page, id = ""] = path.split("/");
-  const prefs = data.prefs || { name: "", hidden: false, still: false };
+  const [offline, setOffline] = useState("Offline-Speicher wird vorbereitet …");
+  const prefs = {
+    name: data.prefs?.name ?? "",
+    hidden: !!data.prefs?.hidden,
+    still: !!data.prefs?.still,
+  };
   const session: Session | undefined = data.session;
   const h = historyOf(data);
   const lesson = lessons.find((l) => l.id === id);
@@ -106,10 +90,41 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", change);
-    if ("serviceWorker" in navigator && import.meta.env.PROD)
+    if ("serviceWorker" in navigator && import.meta.env.PROD) {
       navigator.serviceWorker
-        .register(import.meta.env.BASE_URL + "sw.js")
-        .catch(() => {});
+        .register(import.meta.env.BASE_URL + "sw.js", {
+          updateViaCache: "none",
+        })
+        .then((reg) => {
+          const report = () =>
+            setOffline(
+              reg.waiting
+                ? "Update bereit. Schließe alle Lernapp-Tabs und öffne die App erneut."
+                : "Kurs offline verfügbar",
+            );
+          if (reg.active) report();
+          navigator.serviceWorker.ready.then(report);
+          function observe() {
+            const worker = reg.installing;
+            worker?.addEventListener("statechange", () => {
+              if (
+                worker.state === "installed" &&
+                navigator.serviceWorker.controller
+              )
+                setOffline(
+                  "Update bereit. Schließe alle Lernapp-Tabs und öffne die App erneut.",
+                );
+              if (worker.state === "redundant" && !reg.active)
+                setOffline(
+                  "Offline-Speicher konnte nicht eingerichtet werden.",
+                );
+            });
+          }
+          observe();
+          reg.onupdatefound = observe;
+        })
+        .catch(() => setOffline("Offline-Speicher nicht verfügbar."));
+    } else setOffline("Offline-Speicher in dieser Umgebung nicht verfügbar.");
     return () => window.removeEventListener("hashchange", change);
   }, []);
   useEffect(() => {
@@ -130,6 +145,7 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
       return;
     put("session", {
       uid: crypto.randomUUID(),
+      minutes,
       ids,
       i: 0,
       answers: {},
@@ -312,7 +328,7 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
             <Ember {...prefs} size={86} mood="reading" />
             <div>
               <small>Lernziel · {h.level(lesson)}</small>
-              <p>{lesson.goal}</p>
+              <p>{rich(lesson.goal)}</p>
             </div>
           </div>
           <div className="wrap">
@@ -335,6 +351,11 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
               Wiederholen
             </a>
           </div>
+          {lesson.sections.some((s) => s.graph) && (
+            <a className="subtle" href="#editor">
+              Eigene Skizze erstellen <ChevronRight size={16} />
+            </a>
+          )}
           <div className="legend">
             <span className="lilac">Fachbegriff</span>
             <span className="amber">Bedingung</span>
@@ -344,7 +365,7 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
             <section className="panel stack" key={i}>
               <h2>{s.title}</h2>
               <p className="prose">{rich(s.body)}</p>
-              {s.graph && <Diagram graph={s.graph} />}
+              {s.graph && <Explore graph={s.graph} />}
             </section>
           ))}
           {lesson.simulation && (
@@ -421,7 +442,7 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
       case "exam":
         return <Training data={data} start={start} page={page} id={id} />;
       case "run":
-        return <Runner data={data} put={put} />;
+        return <Runner key={session?.uid} data={data} put={put} />;
       case "stats":
         return <Stats data={data} start={start} />;
       case "cards":
@@ -431,7 +452,9 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
           <Report
             r={data["result:" + id]}
             data={data}
-            replay={(r) => start(r.ids, r.mode, r.lesson, 0, false)}
+            replay={(r) =>
+              start(r.ids, r.mode, r.lesson, r.minutes || 0, false)
+            }
           />
         );
       case "editor":
@@ -477,7 +500,9 @@ function App({ st }: { st: ReturnType<typeof useStore> }) {
                 />
                 Ember animieren
               </label>
+              {!prefs.hidden && <Expressions still={prefs.still} />}
             </section>
+            <p role="status">{offline}</p>
             {st.settings}
           </div>
         );

@@ -682,3 +682,79 @@ button.listrow {
 .account-panel.login-panel {
   padding-block: 26px;
 }
+.dragpool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.dragpool span {
+  cursor: grab;
+  color: #d4beff;
+  border: 1px dashed #8469b8;
+  padding: 8px 11px;
+  background: #302a3d;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.dragpool span:nth-child(3n) {
+  color: #9edff8;
+  background: #20313e;
+  border-color: #5284ac;
+}
+.dragpool span:nth-child(3n + 1) {
+  color: #fdcf91;
+  background: #382d26;
+  border-color: #b48645;
+}
+.ex-label .amber,
+.ex-label .lilac,
+.ex-label .mint {
+  display: contents;
+}
+.ex-label {
+  display: block !important;
+}
+.ex-label svg {
+  vertical-align: middle;
+}
+@media (pointer: coarse) {
+  .dragpool {
+    display: none;
+  }
+}
+.walk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.walk > button {
+  justify-self: start;
+}
+.walk .stack {
+  padding: 16px;
+  border: 1px solid #474747;
+  border-radius: 16px;
+}
+.walk ul {
+  margin: 0.25rem 0;
+}
+.emotions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 115px), 1fr));
+  gap: 8px;
+}
+.emotions > div {
+  display: grid;
+  justify-items: center;
+  font-size: 14px;
+  background: #1a1a1c;
+  padding: 10px 0 16px;
+  border-radius: 16px;
+}
+@media (min-width: 950px) {
+  .emotions {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

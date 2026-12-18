@@ -87,6 +87,17 @@ function open(user: string | null) {
   state = { ...state, ready: true, account: user };
   journal = blank();
   const raw = read(journalKey(user));
+  // One-time migration of the slider used by the first Pages version.
+  if (!user && !raw && mode === "guest") {
+    const capacity = read("capacity");
+    if (capacity !== null && validEntry("load", Number(capacity))) {
+      write(journal, "load", Number(capacity), false);
+      try {
+        localStorage.setItem(journalKey(null), JSON.stringify(journal));
+        localStorage.removeItem("capacity");
+      } catch {}
+    }
+  }
   if (raw)
     try {
       journal = loadJournal(raw, validEntry);
@@ -556,7 +567,7 @@ function Login() {
         onClick={() => {
           remember("guest");
           message = "";
-          refresh("Lokal gespeichert");
+          open(null);
         }}
       >
         Als Gast fortfahren

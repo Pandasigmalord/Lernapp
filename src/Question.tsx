@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import type { Q, Graph } from "./types";
+import { rich } from "./rich";
 import { Diagram } from "./Graph";
 import { fits, free, insertAt, many, shuffle } from "./grade";
 import "./question.css";
@@ -248,6 +249,14 @@ function code(row: string) {
 function filledGraph(graph: Graph, rows: string[], value: string[]): Graph {
   return {
     ...graph,
+    edges: graph.edges.map(([a, b, tag]) => {
+      const index = rows.findIndex((r) => code(r) === tag);
+      return index >= 0 && value[index]
+        ? [a, b, value[index]]
+        : tag
+          ? [a, b, tag]
+          : [a, b];
+    }),
     nodes: graph.nodes.map((node) => {
       const row = rows.findIndex((r) => code(r) === node.id);
       const word = value[row];
@@ -257,7 +266,17 @@ function filledGraph(graph: Graph, rows: string[], value: string[]): Graph {
       return {
         ...node,
         label: gateway ? node.id : node.id + " · " + word,
-        shape: gateway ? word.toLowerCase() : node.shape,
+        shape: gateway
+          ? word.toLowerCase()
+          : word === "Startereignis"
+            ? "start"
+            : word === "Endereignis"
+              ? "end"
+              : word === "Zeit-Zwischenereignis"
+                ? "timer"
+                : word === "Einfaches Zwischenereignis"
+                  ? "intermediate"
+                  : node.shape,
       };
     }),
   };
@@ -303,7 +322,7 @@ function Exercise(props: Props) {
   }
   return (
     <section className="ex" aria-labelledby={prefix}>
-      <h3 id={prefix}>{q.prompt}</h3>
+      <h3 id={prefix}>{rich(q.prompt)}</h3>
       {graph && (
         <Diagram
           graph={q.type === "diagram" ? filledGraph(graph, rows, value) : graph}
@@ -337,6 +356,29 @@ function Exercise(props: Props) {
         <Sequence {...common} />
       ) : (
         <div className="ex-stack">
+          {!locked &&
+            ["table", "match", "connect"].includes(q.type) &&
+            items.length <= 6 &&
+            items.every((x) => x.length < 50) && (
+              <div className="dragpool">
+                <div className="ex-caption">
+                  Ziehe die Begriffe auf die passenden Zeilen oder tippe auf
+                  „Auswählen“.
+                </div>
+                {items.map((item, k) => (
+                  <span
+                    draggable
+                    key={item}
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData(dragType, String(k));
+                      e.dataTransfer.effectAllowed = "copy";
+                    }}
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            )}
           {rows.map((row, i) => {
             const current = value[i] || "";
             const right = feedback && fits(q, i, current);
@@ -347,10 +389,21 @@ function Exercise(props: Props) {
               <div
                 key={i}
                 className="ex-row"
+                onDragOver={(e) => {
+                  if (!locked && e.dataTransfer.types.includes(dragType)) {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "copy";
+                  }
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const n = e.dataTransfer.getData(dragType);
+                  if (!locked && n && items[+n]) setEntry(i, items[+n]);
+                }}
                 data-state={feedback ? (right ? "right" : "wrong") : undefined}
               >
                 <div className="ex-label" id={id}>
-                  {row}
+                  {rich(row)}
                   {feedback && <Mark yes={!!right} />}
                 </div>
                 {q.type === "gap" ? (
@@ -423,7 +476,7 @@ function Exercise(props: Props) {
       {feedback && (
         <div className="ex-note" role="status">
           <strong>{free(q) ? "Musterlösung" : "Erklärung"}</strong>
-          <div>{q.why}</div>
+          <div>{rich(q.why)}</div>
           {q.solutionGraph && <Diagram graph={q.solutionGraph} />}
           <small>{q.source}</small>
         </div>

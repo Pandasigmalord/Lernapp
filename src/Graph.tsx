@@ -247,6 +247,21 @@ function View({
     }
     prev.current = zoom;
   }, [zoom, list, full, graph.kind]);
+  useLayoutEffect(() => {
+    const el = pane.current;
+    if (
+      !el ||
+      list ||
+      selected.length !== 1 ||
+      !graph.nodes.some((n) => n.parts)
+    )
+      return;
+    const focus = nodes.find((n) => n.id === selected[0]);
+    if (focus) {
+      el.scrollLeft = focus.x * zoom - el.clientWidth / 2;
+      el.scrollTop = focus.y * zoom - el.clientHeight / 2;
+    }
+  }, [selected[0], list, zoom]);
   const mark = (n: Cell) =>
     onSelect && n.id.length <= 3 && !/^[a-z]/.test(n.id);
   const descriptions = nodes.map((n) =>

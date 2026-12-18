@@ -35,3 +35,9 @@ Für Gerätewechsel das [Supabase-Setup](docs/cloud.md) einschließlich SQL-Migr
 - scripts/offline.mjs erzeugt nach dem Build einen Cache für statische Dateien. Authentifizierungsantworten und API-Daten gehören nicht dazu.
 
 Die Tests unter tests prüfen unter anderem Bewertung, Diagrammstruktur, Speicherdaten und Synchronisationskonflikte. Die separate SQL-Prüfung ist in der Cloud-Anleitung beschrieben. Physische Geräte und eine echte Supabase-Installation benötigen eigene Abnahmetests.
+
+## Oberflächen und Tests
+
+[Browser-Vorschau](docs/Vorschau.md) · [Prüfprotokoll](docs/Tests.md)
+
+![Lernapp Dashboard](docs/screens/desktop.webp)

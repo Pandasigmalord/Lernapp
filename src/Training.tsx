@@ -1,3 +1,4 @@
+import { rich } from "./rich";
 import { useState } from "react";
 import {
   cards,
@@ -253,7 +254,7 @@ export function Deck({ data, put, id }: { data: Data; put: Save; id: string }) {
               mood={open ? "reading" : "thinking"}
             />
             <small>{open ? card.front : "Fachbegriff"}</small>
-            <span>{open ? card.back : card.front}</span>
+            <span>{open ? rich(card.back) : card.front}</span>
             <small className="inline">
               <RotateCw size={16} /> Umdrehen
             </small>
@@ -281,7 +282,7 @@ export function Stats({ data, start }: { data: Data; start: Begin }) {
       <h1>Dein Lernstand</h1>
       <section className="panel stack">
         <h2>
-          {hits} / {h.attempts.length} Versuchen richtig
+          {hits} / {h.attempts.length} Versuche richtig
         </h2>
         <Meter n={hits} d={h.attempts.length} />
         <p>
